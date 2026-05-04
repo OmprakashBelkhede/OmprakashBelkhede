@@ -1,0 +1,1169 @@
+/* ==========================================================================
+   1. VARIABLES & RESET
+   ========================================================================== */
+:root {
+    --primary-color: #00d2ff;    
+    --bg-dark: #0a192f;         /* हा मुख्य डार्क कलर आहे */
+    --bg-navy: #112240;         
+    --text-white: #e6f1ff;      
+    --text-dim: #8892b0;        
+    --nav-bg: rgba(10, 25, 47, 0.85);
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* रिसेट आणि बॉक्स मॉडेल */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+/* HTML आणि BODY ला 100% सेट केले जेणेकरून बॅकग्राउंड कुठेही तुटणार नाही */
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background-color: var(--bg-dark); /* पूर्ण पेजसाठी डार्क बॅकग्राउंड */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-white);
+    line-height: 1.6;
+    overflow-x: hidden; /* आडवा स्क्रोल बार येऊ नये म्हणून */
+}
+
+/* सर्व सेक्शन्सला 100% विड्थ आणि सेम बॅकग्राउंड */
+section {
+    width: 100%;
+    padding: 80px 0; /* सेक्शन्समध्ये थोडी जागा सोडण्यासाठी */
+    background-color: var(--bg-dark); /* इथेही तोच कलर कन्फर्म केला */
+}
+
+/* कंटेनर जो कंटेंटला मधोमध (Center) ठेवतो */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px; /* मोबाईलवर कंटेंट कडेला चिकटू नये म्हणून */
+    width: 100%;
+}
+
+/* इमेज आणि इतर घटकांसाठी एक्स्ट्रा क्लिनअप */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ==========================================================================
+   2. NAVBAR
+   ========================================================================== */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 8%; height: 70px; background: var(--nav-bg);
+    backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 1000;
+}
+
+.logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); text-decoration: none; }
+.nav-links { display: flex; list-style: none; gap: 25px; }
+.nav-links a { text-decoration: none; color: var(--text-white); font-size: 0.9rem; transition: var(--transition); }
+.nav-links a:hover { color: var(--primary-color); }
+
+/* ==========================================================================
+   3. GLOBAL SECTION TITLE (TOP GAP REDUCED)
+   ========================================================================== */
+.section-title {
+    text-align: center;
+    font-size: 2.8rem;
+    color: var(--text-white);
+    position: relative;
+    /* TOP GAP KAMI KELI AHE */
+    padding-top: 40px; 
+    margin-top: 70px; 
+    margin-bottom: 40px;
+}
+
+.section-title::after {
+    content: ''; display: block; width: 80px; height: 4px; background: var(--primary-color);
+    margin: 10px auto; border-radius: 2px;
+}
+
+/* ==========================================================================
+   4. HOME SECTION (FIXED PADDING & BUTTONS)
+   ========================================================================== */
+.hero {
+    height: 100vh;  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    padding-top: 70px;
+    gap: 50px;
+}
+.hero-content { flex: 1.2; padding-right: 20px; }
+.greeting { color: var(--primary-color); font-size: 1.1rem; margin-bottom: 10px; }
+.hero-content h1 { font-size: 4rem; font-weight: 700; margin-bottom: 10px; line-height: 1.1; }
+.title-dev { font-size: 2.2rem; color: var(--text-dim); margin-bottom: 25px; }
+
+.btn-group { display: flex; gap: 20px; margin-top: 30px; }
+.btn {
+    padding: 12px 28px; border-radius: 4px; text-decoration: none;
+    font-weight: 600; font-size: 0.9rem; transition: var(--transition);
+    border: 1px solid var(--primary-color); display: inline-block;
+}
+.btn-primary { background: var(--primary-color); color: var(--bg-dark); }
+.btn-primary:hover { background: transparent; color: var(--primary-color); box-shadow: 0 0 20px rgba(0, 210, 255, 0.4); transform: translateY(-3px); }
+.btn-secondary { background: transparent; color: var(--primary-color); }
+.btn-secondary:hover { background: rgba(0, 210, 255, 0.1); transform: translateY(-3px); }
+
+.hero-image { flex: 1; display: flex; justify-content: flex-end; }
+.img-container {
+    width: 450px; height: 450px; border-radius: 50%;
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.4), 0 0 60px rgba(0, 210, 255, 0.2);
+    border: 4px solid var(--primary-color); overflow: hidden; transition: var(--transition);
+}
+.img-container img { width: 100%; height: 100%; object-fit: cover; }
+.img-container:hover { transform: scale(1.05); }
+
+/* ==========================================================================
+   ABOUT SECTION (IMAGE ONLY ANIMATION)
+   ========================================================================== */
+.about {
+    padding: 80px 10%; 
+    background-color: var(--bg-navy);
+}
+
+.about-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-top: 20px;
+}
+
+.about-img {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative; /* बॉर्डरसाठी बेस */
+}
+
+/* ही मागची स्थिर बॉर्डर आहे */
+.about-img::before {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    top: 20px;   /* बॉर्डरची जागा स्थिर राहील */
+    left: 55%;  /* तुमच्या इमेजच्या हिशोबाने थोडी उजवीकडे */
+    transform: translateX(-50%);
+    z-index: 0;
+}
+
+/* फक्त इमेजसाठी ॲनिमेशन */
+.about-img img {
+    width: 330px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    border: 2px solid var(--primary-color);
+    background-color: var(--bg-dark);
+    
+    /* इमेजला हलवण्यासाठी ॲनिमेशन */
+    animation: imageFloat 3s ease-in-out infinite;
+}
+
+@keyframes imageFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); } /* फक्त इमेज १५px वर जाईल */
+}
+
+/* मजकूर सेटिंग (Justify + Proper Spacing) */
+.about-info {
+    flex: 1.5;
+}
+
+.about-info p {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    margin-bottom: 22px; /* दोन पॅराग्राफमध्ये व्यवस्थित अंतर */
+    text-align: justify; /* मजकूर दोन्ही बाजूंनी समान */
+    line-height: 1.8;
+}
+
+.about-info strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* रिस्पॉन्सिव्ह मोबाईलसाठी */
+@media (max-width: 992px) {
+    .about-wrapper {
+        flex-direction: column;
+        text-align: center;
+        gap: 50px;
+    }
+    .about-info p {
+        text-align: center;
+    }
+    .about-img::before {
+        display: none; /* मोबाईलवर बॉर्डर काढली तर अधिक सुटसुटीत दिसते */
+    }
+}
+/* ==========================================================================
+   6. SKILLS SECTION (PROGRESS BAR FIXED)
+   ========================================================================== */
+.skills {
+    padding: 55px 10% 100px 10%; /* Top padding kami keli ahe */
+    background-color: var(--bg-dark);
+}
+
+.skills-wrapper { display: flex; justify-content: space-between; gap: 80px; }
+.skills-column { flex: 1; }
+.skill-box { margin-bottom: 25px; }
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.bar {
+    width: 100%;
+    height: 10px;
+    background: #1d2d44;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.line {
+    height: 100%;
+    background: var(--primary-color);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+}
+
+
+/* १. होम (Hero) सेक्शन */
+.hero {
+    min-height: 100vh; /* पूर्ण स्क्रीन व्यापण्यासाठी */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10%;
+    box-sizing: border-box;
+}
+
+/* २. अबाउट सेक्शन */
+.about {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* कंटेंट सेंटरमध्ये ठेवण्यासाठी */
+    padding: 80px 10%;
+    box-sizing: border-box;
+}
+
+/* ३. स्किल्स सेक्शन */
+.skills {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 10%;
+    box-sizing: border-box;
+}
+
+/* ४. सेक्शन टायटलची स्पेस ऍडजस्ट करा जेणेकरून ते 100vh मध्ये फिट बसेल */
+.section-title {
+    margin-top: 0; 
+    padding-top: 20px;
+}
+
+/* Accuracy Percentages (Tu ithe badal karu shakto) */
+.java { width: 85%; } .html { width: 95%; } .css { width: 90%; } .js { width: 80%; } .react { width: 80%; }
+.tailwind { width: 75%; } .node { width: 70%; } .express { width: 75%; } .db { width: 85%; } .sql { width: 80%; }
+
+/* ==========================================================================
+   PROJECTS SECTION - ONLY (आधीच्या पेजेसना धक्का लागणार नाही)
+   ========================================================================== */
+
+/* १. प्रोजेक्ट सेक्शनचा मुख्य भाग */
+.projects {
+    padding: 55px 10% 100px 10%; /* Top margin/padding कमी केली आहे */
+    background-color: var(--bg-navy); /* तुझा आधीचा बॅकग्राउंड कलर */
+}
+
+/* २. ग्रीड सेटिंग - एका लाईनमध्ये ३ कार्ड्स */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px;
+}
+
+/* ३. कार्ड स्टाईलिंग */
+.project-card {
+    background: var(--bg-dark); /* कार्डचा डार्क बॅकग्राउंड */
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 210, 255, 0.1);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary-color);
+}
+
+/* ४. इमेज कंटेनर - इमेज क्रॉप न होता पूर्ण दिसण्यासाठी */
+.project-img-container {
+    position: relative;
+    width: 100%;
+    height: 180px; /* इमेजची हाईट छोटी केली आहे */
+    background: #020c1b; /* रिकामा भाग भरण्यासाठी */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.project-img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* इमेज कापली जाणार नाही, बॉक्समध्ये पूर्ण बसेल */
+    transition: var(--transition);
+}
+
+/* ५. होव्हर इफेक्ट - इमेजवर माउस नेल्यावर बटण दिसेल */
+.project-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(10, 25, 47, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+/* ६. प्रोजेक्ट माहिती (Description & Tech) */
+.project-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-info h3 { 
+    color: var(--primary-color); 
+    margin-bottom: 10px; 
+    font-size: 1.2rem; 
+}
+
+.project-info p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+/* Tech Stack - लँग्वेजेस */
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.tech-stack span {
+    font-size: 0.75rem;
+    background: rgba(0, 210, 255, 0.1);
+    color: var(--primary-color);
+    padding: 4px 10px;
+    border-radius: 15px;
+}
+
+/* ७. 'View Project' बटण स्टाईलिंग */
+.view-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.view-btn:hover {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+/* ==========================================================================
+   PROJECTS SECTION - COMPLETE STYLING (CERTIFICATE STYLE)
+   ========================================================================== */
+
+.projects {
+    padding: 60px 10% 80px 10%; 
+    background-color: var(--bg-navy);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+}
+
+.project-card {
+    background: var(--bg-dark);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 210, 255, 0.1);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* इमेज कंटेनर - सर्टिफिकेट्स प्रमाणेच फिटिंग */
+.project-img-container {
+    position: relative;
+    width: 100%;
+    height: 200px; /* सर्टिफिकेट्सच्या इमेज एवढीच हाईट */
+    background: #020c1b; 
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.project-img-container img {
+    width: 100%;
+    height: 100%;
+    /* 'cover' मुळे इमेज स्ट्रेच होत नाही आणि बॉक्समध्ये पूर्ण बसते */
+    object-fit: cover; 
+    display: block;
+    transition: var(--transition);
+}
+
+/* होव्हर केल्यावर इमेज थोडी झूम होईल */
+.project-card:hover .project-img-container img {
+    transform: scale(1.1);
+}
+
+/* प्रोजेक्ट माहिती */
+.project-info {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.project-info h3 {
+    color: var(--primary-color);
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.project-info p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+    line-height: 1.6;
+}
+
+/* Tech Stack (Skills used) */
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tech-stack span {
+    font-size: 0.8rem;
+    background: rgba(0, 210, 255, 0.1);
+    color: var(--primary-color);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 210, 255, 0.2);
+}
+
+/* View Project Button */
+.view-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    display: inline-block;
+    margin-top: auto;
+}
+
+.view-btn:hover {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+/* मोबाईलसाठी रिस्पॉन्सिव्ह */
+@media (max-width: 992px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   CERTIFICATES SECTION - FINAL (UNIFIED WITH PROJECT DESIGN)
+   ========================================================================== */
+
+.certificates {
+    padding: 20px 10% 20px 10%;
+    background-color: var(--bg-dark); /* Projects navy ahe, mhunun he dark thevlay */
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* एका लाईनमध्ये ३ सर्टिफिकेट्स */
+    gap: 30px;
+}
+
+.cert-card {
+    background: var(--bg-navy);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 210, 255, 0.1);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.cert-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* इमेज कंटेनर - No Crop, No Blank Space */
+.cert-img-container {
+    position: relative;
+    width: 100%;
+    height: 200px; 
+    background: transparent;
+    overflow: hidden;
+}
+
+.cert-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill; /* इमेज पूर्ण फिट बसेल, काळी जागा दिसणार नाही */
+    display: block;
+    transition: var(--transition);
+}
+
+/* सर्टिफिकेट माहिती */
+.cert-info {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.cert-info h3 {
+    color: var(--primary-color);
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+}
+
+.cert-info p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* Download Button CSS (Same as View Project for consistency) */
+.download-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    display: inline-block;
+    margin-top: auto;
+}
+
+.download-btn:hover {
+    background: var(--primary-color);
+    color: var(--bg-dark);
+}
+
+.contact {
+    padding: 100px 10%;
+    background-color: var(--bg-dark);
+}
+
+.contact-wrapper {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-info h3 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.contact-items {
+    margin: 30px 0;
+}
+
+.contact-items .item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    color: var(--text-dim);
+}
+
+.contact-items i {
+    color: var(--primary-color);
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    font-size: 1.5rem;
+    color: var(--text-dim);
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+    transform: translateY(-5px);
+}
+
+/* Glassmorphism Form */
+.contact-form-container {
+    flex: 1;
+    background: var(--bg-navy);
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid rgba(0, 210, 255, 0.1);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form input, .contact-form textarea {
+    padding: 15px;
+    background: var(--bg-dark);
+    border: 1px solid #1d2d44;
+    border-radius: 5px;
+    color: white;
+    outline: none;
+    transition: var(--transition);
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--primary-color);
+}
+
+.contact-form .btn {
+    width: fit-content;
+    cursor: pointer;
+}
+.footer-section {
+    background-color: var(--bg-navy);
+    padding: 60px 10% 20px 10%;
+    border-top: 1px solid rgba(0, 210, 255, 0.1);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap; /* मोबाईलवर एका खाली एक येण्यासाठी */
+}/* ==========================================================================
+   COMPLETE PREMIUM FOOTER CODE
+   ========================================================================== */
+
+.footer-section {
+    background-color: var(--bg-navy);
+    padding: 60px 10% 20px 10%;
+    position: relative;
+    overflow: hidden;
+    
+    /* टॉपला ॲनिमेटेड ग्रेडियंट रेष */
+    border-top: 2px solid transparent;
+    border-image: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    border-image-slice: 1;
+    
+    /* हलका निळा ग्लो (Neon Shadow) */
+    box-shadow: 0 -10px 40px rgba(0, 210, 255, 0.05);
+}
+
+/* बॅकग्राउंडला फिरणारा पुसटसा प्रकाश (Subtle Glow) */
+.footer-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 210, 255, 0.03) 0%, transparent 70%);
+    animation: rotateGlow 15s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rotateGlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.footer-container {
+    position: relative;
+    z-index: 1; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+/* १. गूगल मॅप स्टाईलिंग (Floating & Dark Mode) */
+.footer-map {
+    flex: 1;
+    min-width: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    filter: grayscale(100%) invert(90%) contrast(90%);
+    transition: var(--transition);
+    animation: mapFloat 4s ease-in-out infinite;
+}
+
+@keyframes mapFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.footer-map:hover {
+    filter: grayscale(0%) invert(0%) contrast(100%);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.2);
+}
+
+.footer-map iframe {
+    display: block;
+    width: 100%;
+}
+
+/* २. कॉन्टॅक्ट माहिती आणि मेल लिंक */
+.footer-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.footer-text {
+    color: var(--text-dim);
+    margin-bottom: 20px;
+    max-width: 400px;
+}
+
+/* मेल लिंकचा रंग आणि होव्हर इफेक्ट */
+.footer-contact-items a {
+    color: var(--primary-color); /* मेल लिंक निळ्या रंगात */
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.footer-contact-items a:hover {
+    color: var(--text-white);
+    text-shadow: 0 0 10px var(--primary-color);
+    transform: translateX(5px);
+}
+
+.footer-contact-items p {
+    color: var(--text-white);
+    margin-bottom: 10px;
+}
+
+.footer-contact-items i {
+    color: var(--primary-color);
+    margin-right: 10px;
+}
+
+/* ३. सोशल आयकॉन्स (Pulse & Glow) */
+.footer-socials {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.footer-socials a {
+    font-size: 1.6rem;
+    color: var(--text-dim);
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.footer-socials a:hover {
+    color: var(--primary-color);
+    transform: scale(1.2) rotate(8deg);
+    text-shadow: 0 0 15px var(--primary-color);
+}
+
+/* ४. कॉपीराईट सेक्शन (Shimmer Effect) */
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(136, 146, 176, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.footer-bottom p {
+    background: linear-gradient(90deg, #8892b0, #e6f1ff, #8892b0);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 5s linear infinite;
+    font-size: 0.8rem;
+}
+
+@keyframes shineText {
+    to { background-position: 200% center; }
+}
+
+/* मोबाईल रिस्पॉन्सिव्हनेस */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-socials {
+        justify-content: center;
+    }
+    .footer-text {
+        margin: 0 auto 20px auto;
+    }
+    .footer-map {
+        width: 100%;
+    }
+}
+
+/* सेक्शन टायटलमधील एक्स्ट्रा स्पेस कमी करा */
+.section-title {
+    padding-top: 20px; /* आधी ४०px होतं */
+    margin-top: 30px;  /* आधी ७०px होतं */
+    margin-bottom: 30px;
+}
+
+/* सेक्शनमधील एक्स्ट्रा पॅडिंग कमी करा */
+.about, .skills, .projects, .certificates, .contact {
+    padding: 40px 10%; /* टॉप आणि बॉटम पॅडिंग ८०px वरून ४०px केलं */
+}
+
+/* Hero सेक्शनची हाईट ऍडजस्ट करा */
+.hero {
+    min-height: 80vh; /* १००vh मुळे खूप मोठी जागा सुटत असेल तर ती कमी करा */
+    padding-top: 100px; 
+}
+/* ==========================================================================
+   ANIMATIONS 
+   ========================================================================== */
+
+/* १. सुरुवातीला घटक थोडे खाली आणि अदृश्य ठेवण्यासाठी */
+.hero-content, .hero-image, .about-img, .about-info, 
+.skill-box, .project-card, .cert-card, .section-title {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+/* २. जेव्हा स्क्रीनवर घटक येतील (Scroll झाल्यावर) */
+.reveal {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* ३. विशेष विलंब (Delay) जेणेकरून एकामागोमाग एक येतील */
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
+
+/* ४. Progress Bar Animation (जेव्हा स्किल सेक्शन येईल तेव्हाच बार भरतील) */
+.line {
+    width: 0 !important; /* सुरुवातीला ० */
+    transition: width 1.5s cubic-bezier(0.1, 0.5, 0.5, 1);
+}
+
+.reveal .line.java { width: 85% !important; }
+.reveal .line.html { width: 95% !important; }
+.reveal .line.css { width: 90% !important; }
+.reveal .line.js { width: 80% !important; }
+.reveal .line.react { width: 80% !important; }
+.reveal .line.tailwind { width: 75% !important; }
+.reveal .line.node { width: 70% !important; }
+.reveal .line.express { width: 75% !important; }
+.reveal .line.db { width: 85% !important; }
+.reveal .line.sql { width: 80% !important; }
+
+/* ५. Wave Animation (हात हलवणारा इमोजी) */
+.wave {
+    display: inline-block;
+    animation: wave-animation 2.5s infinite;
+    transform-origin: 70% 70%;
+}
+
+@keyframes wave-animation {
+    0% { transform: rotate( 0.0deg) }
+   10% { transform: rotate(14.0deg) }
+   20% { transform: rotate(-8.0deg) }
+   30% { transform: rotate(14.0deg) }
+   40% { transform: rotate(-4.0deg) }
+   50% { transform: rotate(10.0deg) }
+   60% { transform: rotate( 0.0deg) }
+  100% { transform: rotate( 0.0deg) }
+}
+
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVENESS (NO DESIGN CHANGE)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 120px;
+        justify-content: center;
+    }
+    .hero-content { padding-right: 0; }
+    .hero-content h1 { font-size: 3rem; }
+    .img-container { width: 300px; height: 300px; }
+    .btn-group { justify-content: center; }
+}
+
+@media (max-width: 768px) {
+    /* Navbar Mobile */
+    .nav-links {
+        display: none; /* मोबाईलसाठी तुम्ही नंतर हॅम्बर्गर मेनू जोडू शकता */
+    }
+    
+    .section-title { font-size: 2.2rem; }
+
+    /* About Section */
+    .about-wrapper {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .about-img img, .about-img::before {
+        width: 280px;
+        height: 280px;
+    }
+    .about-img::before { left: 50%; }
+
+    /* Skills Section */
+    .skills-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Projects & Certificates Grid */
+    .projects-grid, .cert-grid {
+        grid-template-columns: 1fr; /* मोबाईलवर एका खाली एक */
+    }
+
+    /* Contact Section */
+    .contact-wrapper {
+        flex-direction: column;
+    }
+    .contact-info { text-align: center; }
+    .social-links { justify-content: center; }
+    .contact-form-container { width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    .title-dev { font-size: 1.5rem; }
+    .hero { padding: 0 5%; padding-top: 100px; }
+    .about, .skills, .projects, .certificates, .contact {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+/* ==========================================================================
+   CONTENT FIX & RESPONSIVE NAVBAR
+   ========================================================================== */
+
+/* १. कंटेंट पेजच्या बाहेर जाऊ नये म्हणून ग्लोबली फिक्स */
+html, body {
+    overflow-x: hidden; /* आडवा स्क्रोल बंद करण्यासाठी */
+    width: 100%;
+}
+
+.hero, .about, .skills, .projects, .certificates, .contact {
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+}
+
+/* २. मोबाईल नेव्हबार स्टाईलिंग */
+.menu-icon {
+    display: none; /* डेस्कटॉपवर लपवा */
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 120px 5% 50px 5%;
+    }
+    .hero-content h1 { font-size: 3rem; }
+    .img-container { width: 300px; height: 300px; margin: 0 auto; }
+}
+
+@media (max-width: 768px) {
+    .menu-icon { display: block; }
+
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        right: -100%; /* सुरुवातीला बाहेर असेल */
+        width: 70%;
+        height: calc(100vh - 70px);
+        background: var(--bg-navy);
+        flex-direction: column;
+        align-items: center;
+        padding: 50px 0;
+        transition: 0.5s;
+        box-shadow: -10px 0 20px rgba(0,0,0,0.5);
+    }
+
+    .nav-links.active {
+        right: 0; /* क्लिक केल्यावर आत येईल */
+    }
+
+    .nav-links li { margin: 20px 0; }
+    .nav-links a { font-size: 1.2rem; }
+
+    /* बाकी कंटेंट फिक्स */
+    .section-title { font-size: 2.2rem; padding-top: 20px; }
+    .about-wrapper { flex-direction: column; gap: 30px; }
+    .projects-grid, .cert-grid { grid-template-columns: 1fr; }
+    
+    .hero-content h1 { font-size: 2.2rem; }
+    .title-dev { font-size: 1.4rem; }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: flex; /* खात्री करा की तो flex आहे */
+        position: fixed;
+        top: 70px;
+        right: -100%; 
+        width: 100%; /* पूर्ण स्क्रीन कव्हर करण्यासाठी १००% करा किंवा ७०% ठेवा */
+        height: calc(100vh - 70px);
+        background: var(--bg-navy);
+        z-index: 999; /* हे सर्वात महत्त्वाचे आहे जेणेकरून मेनू इतर घटकांच्या वर दिसेल */
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start; /* लिंक्स वरून सुरू होण्यासाठी */
+        padding-top: 50px;
+        transition: 0.4s ease;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    /* खात्री करा की लिंक्सचा रंग पांढरा आहे आणि त्या विझिबल आहेत */
+    .nav-links li {
+        margin: 15px 0;
+        opacity: 1; 
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        /* 0.8 म्हणजे 80% opacity */
+        background: rgba(17, 34, 64, 0.8); 
+        backdrop-filter: blur(10px); /* याने ब्लर इफेक्ट येईल जो दिसायला प्रीमियम वाटतो */
+        
+        /* बाकीचा तुमचा जुना कोड तसाच ठेवा */
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        transition: 0.4s ease;
+    }
+}
